@@ -81,6 +81,18 @@ class HabitsNotifier extends AsyncNotifier<HabitsState> {
     await _notifications.cancel(habitId);
   }
 
+  /// Deletes all habits and their history, and cancels every reminder.
+  Future<void> deleteAll() async {
+    final current = state.value;
+    state = const AsyncData(HabitsState([], {}));
+    await _db.deleteAll();
+    if (current != null) {
+      for (final habit in current.habits) {
+        await _notifications.cancel(habit.id!);
+      }
+    }
+  }
+
   /// Marks a habit as done (or not done) on [day].
   Future<void> toggle(int habitId, DateTime day) async {
     final current = state.value;

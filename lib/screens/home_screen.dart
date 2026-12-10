@@ -7,6 +7,7 @@ import '../providers/habits_provider.dart';
 import '../utils/brand.dart';
 import '../utils/dates.dart';
 import '../utils/reminder_flow.dart';
+import '../widgets/app_logo.dart';
 import '../widgets/habit_tile.dart';
 import '../widgets/progress_card.dart';
 import '../widgets/week_strip.dart';
@@ -78,9 +79,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       appBar: AppBar(
         centerTitle: false,
         titleSpacing: 16,
-        title: const Text(
-          appName,
-          style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const AppLogo(size: 38),
+            const SizedBox(width: 12),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: const Text(
+                  appName,
+                  maxLines: 1,
+                  style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(

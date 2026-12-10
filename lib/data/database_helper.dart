@@ -81,6 +81,15 @@ class DatabaseHelper {
     });
   }
 
+  /// Removes every habit and every completed day.
+  Future<void> deleteAll() async {
+    final db = await database;
+    await db.transaction((txn) async {
+      await txn.delete('completions');
+      await txn.delete('habits');
+    });
+  }
+
   /// habit id -> the days (like "2026-12-06") it was done.
   Future<Map<int, Set<String>>> getCompletions() async {
     final db = await database;

@@ -41,6 +41,7 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   timezone: ^0.11.2
   flutter_timezone: ^5.1.1
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
@@ -52,6 +53,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -63,6 +66,8 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  assets:
+    - assets/images/logo.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -94,3 +99,26 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/app_icon.png"
+  # Only if you also have a separate transparent "foreground" picture,
+  # remove the # signs on the next two lines:
+  # adaptive_icon_background: "#FFFFFF"
+  # adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+
+flutter_native_splash:
+  # Background colour of the splash screen. Use the same colour as the
+  # background of your splash picture.
+  color: "#FFFFFF"
+  # Your splash picture, shown in the centre of that colour.
+  image: assets/splash/splash.png
+  # If your splash picture is a FULL-SCREEN artwork instead, delete the
+  # "image:" line above and use this line instead:
+  # background_image: assets/splash/splash.png
+
+  # Android 12 and newer show the splash differently: the system shows your
+  # app icon on this colour (a background picture is not supported there).
+  android_12:
+    color: "#FFFFFF"
