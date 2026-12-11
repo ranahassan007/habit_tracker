@@ -29,11 +29,9 @@
 
 _Add screenshots here: create a `screenshots` folder, put your images in it, and replace this line with a table like the one below._
 
-<!--
-| Home | Details | Settings |
-|:---:|:---:|:---:|
-| ![Home](screenshots/home.png) | ![Details](screenshots/details.png) | ![Settings](screenshots/settings.png) |
--->
+| Home | Details | Dark mode | About |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/home.png" width="200"> | <img src="screenshots/details.png" width="200"> | <img src="screenshots/home_dark.png" width="200"> | <img src="screenshots/about.png" width="200"> |
 
 ## Built with
 
